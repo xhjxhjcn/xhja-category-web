@@ -18,7 +18,10 @@ jobs:
 
       - name: Validate snapshot
         run: |
-          test -f data/catalog.json || { echo "missing data/catalog.json"; exit 1; }
+          if [ ! -f data/catalog.json ]; then
+            echo "No data/catalog.json yet (empty snapshot before first backend export) - skipping validation."
+            exit 0
+          fi
           python3 -c "import json;d=json.load(open('data/catalog.json'));print('datasets:',len(d.get('datasets',[])))"
 
       # ---- ESA / OSS 发布示例（按你的实际账号改）----
