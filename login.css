@@ -1,0 +1,17 @@
+/* 静态登录遮罩：纯前端展示层，凭证校验见 app.js */
+body.locked .app-shell{display:none}
+.login-overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(145deg,#0b1935 0%,#122649 45%,#0d2347 100%);background-image:radial-gradient(circle at 15% 20%,#1a3a6b55,transparent 45%),radial-gradient(circle at 85% 80%,#078f7e33,transparent 45%)}
+.login-overlay.hidden{display:none}
+.login-card{width:100%;max-width:390px;background:#fff;border:1px solid #e5eaf1;border-radius:18px;box-shadow:0 24px 60px #0006;padding:34px 32px 28px;text-align:left}
+.login-mark{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#0db59b,#078f7e);color:#fff;font-size:28px;margin-bottom:18px}
+.login-card h1{margin:0 0 6px;font-size:25px;letter-spacing:-.03em;color:#14223f}
+.login-sub{margin:0 0 24px;color:#7a879a;font-size:14px}
+.login-field{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.login-field span{font-size:13px;font-weight:700;color:#67758c}
+.login-field input{font:500 15px inherit;color:#172643;background:#fff;border:1px solid #d9e1ec;border-radius:10px;min-height:46px;padding:10px 13px;outline:none;transition:.15s}
+.login-field input:focus{border-color:#078f7e;box-shadow:0 0 0 3px #078f7e22}
+.login-error{color:#c0392b;font-size:13px;min-height:18px;margin:2px 0 8px}
+.login-btn{width:100%;min-height:46px;font-size:15px}
+.login-hint{text-align:center;color:#a0aabb;font-size:12px;margin:18px 0 0}
+.logout-btn{border:1px solid #dce7f8;background:#fff;color:#3966b0;border-radius:20px;padding:8px 14px;font:600 13px inherit;cursor:pointer}
+.logout-btn:hover{background:#edf4ff}

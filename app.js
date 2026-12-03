@@ -130,6 +130,52 @@ function renderOverview(){
 
 function toast(message){const t=$('#toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200);}
 function setPage(page){state.page=page;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(s=>s.classList.toggle('active',s.id===`${page}Page`));$('#pageTitle').textContent=page==='downloads'?'数据下载':'大盘概况';}
+/* ---- 静态登录：sha256(用户名 + ':' + 密码) 比对，会话存 sessionStorage ---- */
+const LOGIN_USER = 'bear001';
+// sha256("bear001:bear001")，源码中不出现明文密码
+const LOGIN_PASS_HASH = 'a5f9102fe9a3af3ac93a8bf0a89da7e1a8436098f229b100d2351a959a333efa';
+
+async function sha256hex(text){
+  const data = new TextEncoder().encode(text);
+  const buf = await crypto.subtle.digest('SHA-256', data);
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function isUnlocked(){return sessionStorage.getItem('besttAuth')==='1';}
+function showApp(){
+  document.body.classList.remove('locked');
+  const overlay=$('#loginOverlay');
+  if(overlay) overlay.classList.add('hidden');
+}
+function showLogin(){
+  document.body.classList.add('locked');
+  const overlay=$('#loginOverlay');
+  if(overlay) overlay.classList.remove('hidden');
+}
+function initLogin(){
+  if(isUnlocked()){showApp();return;}
+  showLogin();
+  $('#loginForm').addEventListener('submit', async e=>{
+    e.preventDefault();
+    const user=$('#loginUser').value.trim();
+    const pass=$('#loginPass').value;
+    const hash=await sha256hex(`${user}:${pass}`);
+    if(user===LOGIN_USER && hash===LOGIN_PASS_HASH){
+      sessionStorage.setItem('besttAuth','1');
+      $('#loginError').textContent='';
+      showApp();
+      loadCatalog().catch(err=>toast(err.message||'无法读取静态数据快照'));
+    }else{
+      $('#loginError').textContent='用户名或密码错误，请重试。';
+      $('#loginPass').value='';
+    }
+  });
+  const logout=$('#logoutBtn');
+  if(logout) logout.addEventListener('click',()=>{
+    sessionStorage.removeItem('besttAuth');
+    showLogin();
+  });
+}
+
 document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
 for(const prefix of ['overview']){for(const id of ['Channel','Site','Category','Month'])$(`#${prefix}${id}`).addEventListener('change',()=>{syncFilterControls(prefix);renderOverview();});}
 for(const id of ['downloadChannel','downloadSite','downloadCategory'])$(`#${id}`).addEventListener('change',()=>syncDownloadControls());
@@ -137,4 +183,5 @@ $('#downloadMonthOptions').addEventListener('change',()=>{$('#selectionText').te
 $('#selectAllMonths').addEventListener('click',()=>{$('#downloadMonthOptions').querySelectorAll('input').forEach(x=>x.checked=true);$('#selectionText').textContent=`已选择 ${chosenMonths().length} 个月份`;});
 $('#clearMonths').addEventListener('click',()=>{$('#downloadMonthOptions').querySelectorAll('input').forEach(x=>x.checked=false);$('#selectionText').textContent='已选择 0 个月份';});
 $('#downloadBtn').addEventListener('click',downloadSelected);
-loadCatalog().catch(e=>toast(e.message||'无法读取静态数据快照'));
+initLogin();
+if(isUnlocked()) loadCatalog().catch(e=>toast(e.message||'无法读取静态数据快照'));

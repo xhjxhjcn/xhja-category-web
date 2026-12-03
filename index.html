@@ -6,10 +6,24 @@
   <meta name="description" content="Amazon 与 TikTok 类目数据只读展示页">
   <title>类目数据中心 · 数据展示</title>
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./login.css">
   <link rel="stylesheet" href="./overview.css">
   <link rel="stylesheet" href="./production.css">
 </head>
-<body>
+<body class="locked">
+  <div id="loginOverlay" class="login-overlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <form id="loginForm" class="login-card" autocomplete="off">
+      <div class="login-mark">▥</div>
+      <p class="eyebrow">CATEGORY DATA PORTAL</p>
+      <h1 id="loginTitle">类目数据中心</h1>
+      <p class="login-sub">请输入访问用户名与密码</p>
+      <label class="login-field"><span>用户名</span><input id="loginUser" type="text" autocomplete="username" placeholder="bear001"></label>
+      <label class="login-field"><span>密码</span><input id="loginPass" type="password" autocomplete="current-password" placeholder="请输入密码"></label>
+      <p id="loginError" class="login-error" role="alert"></p>
+      <button class="button primary login-btn" type="submit">登录</button>
+      <p class="login-hint">只读数据展示 · 访问受限</p>
+    </form>
+  </div>
   <div class="app-shell">
     <aside class="sidebar">
       <a class="brand" href="#" aria-label="类目数据中心首页"><span class="brand-mark">▥</span><span>类目数据<br>中心</span></a>
@@ -22,7 +36,7 @@
     <main>
       <header class="topbar">
         <div><p class="eyebrow">CATEGORY DATA PORTAL</p><h1 id="pageTitle">数据下载</h1></div>
-        <div class="topbar-tools"><span class="demo-badge">静态快照 · 可下载</span></div>
+        <div class="topbar-tools"><span class="demo-badge">静态快照 · 可下载</span><button type="button" id="logoutBtn" class="logout-btn">退出</button></div>
       </header>
 
       <section class="page active" id="downloadsPage">
