@@ -1,0 +1,43 @@
+﻿channel,site,category,month,currency,product_id,parent_id,brand,title,sales,revenue,rank,first_listed_on
+amazon,DE,Home & Kitchen,2025-12,EUR,B060439580,B089887183,Aurora Living,Aurora Living Home Premium Item 34,884.0,101553.92,1585,2025-12-26
+amazon,DE,Home & Kitchen,2025-12,EUR,B038836523,B019819321,NordicNest,NordicNest Home Premium Item 4,832.0,81386.24,159,2024-08-02
+amazon,DE,Home & Kitchen,2025-12,EUR,B057258307,B057258307,NordicNest,NordicNest Home Premium Item 3,672.0,80566.08,862,2023-02-14
+amazon,DE,Home & Kitchen,2025-12,EUR,B046913192,B046913192,CozyLine,CozyLine Home Premium Item 30,679.0,79938.67,4209,2025-12-18
+amazon,DE,Home & Kitchen,2025-12,EUR,B088916448,B088916448,Aurora Living,Aurora Living Home Premium Item 27,835.0,68161.05,669,2024-12-27
+amazon,DE,Home & Kitchen,2025-12,EUR,B091541090,B091541090,UrbanLoom,UrbanLoom Home Premium Item 23,771.0,66645.24,3697,2022-05-22
+amazon,DE,Home & Kitchen,2025-12,EUR,B067404830,B062738292,SimpleHome,SimpleHome Home Premium Item 40,635.0,66624.2,3527,2023-11-19
+amazon,DE,Home & Kitchen,2025-12,EUR,B053249962,B053249962,UrbanLoom,UrbanLoom Home Premium Item 20,608.0,66077.44,2263,2022-09-23
+amazon,DE,Home & Kitchen,2025-12,EUR,B011280464,B072618597,Aurora Living,Aurora Living Home Premium Item 37,585.0,66040.65,1443,2023-05-07
+amazon,DE,Home & Kitchen,2025-12,EUR,B035848153,B035848153,Homary,Homary Home Premium Item 18,653.0,62590.05,1228,2023-06-19
+amazon,DE,Home & Kitchen,2025-12,EUR,B091464191,B091464191,SimpleHome,SimpleHome Home Premium Item 35,855.0,61705.35,4847,2025-12-09
+amazon,DE,Home & Kitchen,2025-12,EUR,B074903087,B074903087,Aurora Living,Aurora Living Home Premium Item 29,504.0,59391.36,4178,2022-03-25
+amazon,DE,Home & Kitchen,2025-12,EUR,B079419361,B079419361,Homary,Homary Home Premium Item 12,564.0,54245.52,2029,2023-01-09
+amazon,DE,Home & Kitchen,2025-12,EUR,B053005187,B053005187,SimpleHome,SimpleHome Home Premium Item 28,695.0,53445.5,1630,2024-08-03
+amazon,DE,Home & Kitchen,2025-12,EUR,B027826384,B027826384,CozyLine,CozyLine Home Premium Item 42,467.0,48815.51,2455,2025-12-17
+amazon,DE,Home & Kitchen,2025-12,EUR,B051632799,B051632799,UrbanLoom,UrbanLoom Home Premium Item 19,603.0,48644.01,568,2023-09-19
+amazon,DE,Home & Kitchen,2025-12,EUR,B098461362,B098461362,SimpleHome,SimpleHome Home Premium Item 2,639.0,44199.63,4175,2022-04-17
+amazon,DE,Home & Kitchen,2025-12,EUR,B069711836,B069711836,CozyLine,CozyLine Home Premium Item 13,838.0,43659.8,4746,2024-07-04
+amazon,DE,Home & Kitchen,2025-12,EUR,B076468352,B076468352,NordicNest,NordicNest Home Premium Item 10,556.0,38992.28,2203,2022-04-12
+amazon,DE,Home & Kitchen,2025-12,EUR,B041371958,B041371958,Homary,Homary Home Premium Item 15,521.0,37162.93,2439,2024-04-07
+amazon,DE,Home & Kitchen,2025-12,EUR,B050012614,B050012614,SimpleHome,SimpleHome Home Premium Item 31,759.0,36462.36,4300,2024-10-15
+amazon,DE,Home & Kitchen,2025-12,EUR,B081464089,B081464089,Aurora Living,Aurora Living Home Premium Item 39,809.0,36146.12,3200,2024-11-05
+amazon,DE,Home & Kitchen,2025-12,EUR,B071948775,B071948775,Homary,Homary Home Premium Item 11,637.0,34678.28,886,2023-06-14
+amazon,DE,Home & Kitchen,2025-12,EUR,B071397231,B071397231,NordicNest,NordicNest Home Premium Item 36,436.0,32115.76,2851,2024-08-06
+amazon,DE,Home & Kitchen,2025-12,EUR,B055968548,B055968548,CozyLine,CozyLine Home Premium Item 8,327.0,31676.49,1094,2022-10-03
+amazon,DE,Home & Kitchen,2025-12,EUR,B061202950,B061202950,UrbanLoom,UrbanLoom Home Premium Item 1,434.0,30722.86,3512,2024-03-08
+amazon,DE,Home & Kitchen,2025-12,EUR,B034019649,B034019649,Homary,Homary Home Premium Item 41,346.0,28621.12,4524,2023-12-16
+amazon,DE,Home & Kitchen,2025-12,EUR,B064186965,B064186965,Aurora Living,Aurora Living Home Premium Item 38,427.0,27387.78,2028,2025-12-23
+amazon,DE,Home & Kitchen,2025-12,EUR,B057969460,B075042333,SimpleHome,SimpleHome Home Premium Item 21,275.0,27090.25,1712,2023-04-10
+amazon,DE,Home & Kitchen,2025-12,EUR,B057140613,B057140613,Homary,Homary Home Premium Item 32,829.0,25077.25,2153,2025-12-08
+amazon,DE,Home & Kitchen,2025-12,EUR,B035921346,B026421169,UrbanLoom,UrbanLoom Home Premium Item 14,361.0,20400.11,3492,2023-12-05
+amazon,DE,Home & Kitchen,2025-12,EUR,B039622928,B023981142,CozyLine,CozyLine Home Premium Item 16,672.0,17021.76,1978,2022-01-18
+amazon,DE,Home & Kitchen,2025-12,EUR,B079047385,B079047385,Aurora Living,Aurora Living Home Premium Item 6,475.0,15366.25,1762,2023-11-02
+amazon,DE,Home & Kitchen,2025-12,EUR,B097194876,B097194876,Homary,Homary Home Premium Item 22,186.0,14753.52,812,2023-03-11
+amazon,DE,Home & Kitchen,2025-12,EUR,B014596998,B014596998,Aurora Living,Aurora Living Home Premium Item 24,615.0,14464.8,1860,2024-12-21
+amazon,DE,Home & Kitchen,2025-12,EUR,B060232896,B060232896,UrbanLoom,UrbanLoom Home Premium Item 33,221.0,13591.5,4451,2023-09-15
+amazon,DE,Home & Kitchen,2025-12,EUR,B040245235,B040245235,Homary,Homary Home Premium Item 9,177.0,9267.72,1934,2024-01-13
+amazon,DE,Home & Kitchen,2025-12,EUR,B017164501,B017164501,Aurora Living,Aurora Living Home Premium Item 25,77.0,9226.14,3578,2022-09-18
+amazon,DE,Home & Kitchen,2025-12,EUR,B084244085,B084244085,CozyLine,CozyLine Home Premium Item 5,321.0,7440.78,3731,2022-10-28
+amazon,DE,Home & Kitchen,2025-12,EUR,B045328539,B013194047,UrbanLoom,UrbanLoom Home Premium Item 26,97.0,7382.67,944,2023-08-19
+amazon,DE,Home & Kitchen,2025-12,EUR,B037446381,B037446381,Aurora Living,Aurora Living Home Premium Item 7,74.0,5358.34,4854,2023-11-13
+amazon,DE,Home & Kitchen,2025-12,EUR,B012349450,B048554059,Homary,Homary Home Premium Item 17,34.0,3619.3,2873,2023-05-26
