@@ -1,0 +1,38 @@
+name: publish-snapshot
+
+# 由后端 agent 通过 workflow_dispatch 触发，或直接 commit data/ 后 push 触发。
+# 配置 ESA 静态托管：源站 OSS / GitHub 仓库构建产物，路径指向本仓库根目录。
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate snapshot
+        run: |
+          test -f data/catalog.json || { echo "missing data/catalog.json"; exit 1; }
+          python3 -c "import json;d=json.load(open('data/catalog.json'));print('datasets:',len(d.get('datasets',[])))"
+
+      # ---- ESA / OSS 发布示例（按你的实际账号改）----
+      # 方式一：OSS 源站 + ESA 加速。把静态文件上传到 OSS bucket。
+      # - name: Upload to OSS
+      #   uses: tvrcgo/oss-upload-action@v1
+      #   with:
+      #     endpoint: ${{ secrets.OSS_ENDPOINT }}
+      #     bucket: ${{ secrets.OSS_BUCKET }}
+      #     access-key-id: ${{ secrets.OSS_AK }}
+      #     access-key-secret: ${{ secrets.OSS_SK }}
+      #     src: .
+      #     dest: /
+      #
+      # 方式二：若 ESA 直接接 GitHub 仓库，上传步骤可省略，push 即触发 ESA 拉取。
+      - name: Ready for ESA
+        run: echo "Static snapshot is in repo root; ESA serves this directory."

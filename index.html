@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Amazon 与 TikTok 类目数据只读展示页">
+  <title>类目数据中心 · 数据展示</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./overview.css">
+  <link rel="stylesheet" href="./production.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="类目数据中心首页"><span class="brand-mark">▥</span><span>类目数据<br>中心</span></a>
+      <nav aria-label="主导航">
+        <button class="nav-item active" data-page="downloads"><span>⇩</span>数据下载</button>
+        <button class="nav-item" data-page="overview"><span>▥</span>大盘概况</button>
+      </nav>
+      <div class="sidebar-note"><i></i><span>团队数据门户<br><strong>只读展示</strong></span></div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div><p class="eyebrow">CATEGORY DATA PORTAL</p><h1 id="pageTitle">数据下载</h1></div>
+        <div class="topbar-tools"><span class="demo-badge">静态快照 · 可下载</span></div>
+      </header>
+
+      <section class="page active" id="downloadsPage">
+        <p class="page-intro">按渠道、站点、类目和月份筛选，下载已发布的数据快照。</p>
+        <section class="filters" aria-label="下载筛选条件">
+          <label class="filter"><span>渠道</span><select id="downloadChannel"></select></label>
+          <label class="filter"><span>站点</span><select id="downloadSite"></select></label>
+          <label class="filter"><span>类目</span><select id="downloadCategory"></select></label>
+          <div class="filter month-filter">
+            <div class="month-label"><span>月份（可多选）</span><div><button type="button" id="selectAllMonths">全选</button><button type="button" id="clearMonths">清空</button></div></div>
+            <div id="downloadMonthOptions" class="month-options" role="group" aria-label="选择一个或多个月份"></div>
+          </div>
+        </section>
+        <div class="selection-row"><span id="selectionText">已选择 0 个月份</span><button class="button primary" id="downloadBtn" type="button">下载 CSV</button></div>
+        <section class="panel file-panel">
+          <div class="panel-heading"><div><p class="eyebrow">PUBLISHED DATA</p><h2>可下载数据</h2></div><span class="count-pill" id="packageCount">0 个数据文件</span></div>
+          <div class="table-wrap"><table><thead><tr><th>渠道</th><th>站点</th><th>类目</th><th>月份</th><th>去重商品数</th><th>来源</th><th>快照时间</th><th>文件</th></tr></thead><tbody id="downloadRows"></tbody></table></div>
+          <p class="helper"><span class="info-icon">i</span> 本页为只读静态快照，数据与内部门户一致；同步时间为下方快照生成时间。Amazon 大盘与品牌指标按父 ASIN 去重。</p>
+        </section>
+      </section>
+
+      <section class="page" id="overviewPage">
+        <p class="page-intro" id="overviewScope">正在读取数据快照…</p>
+        <section class="filters overview-filters" aria-label="大盘筛选条件">
+          <label class="filter"><span>渠道</span><select id="overviewChannel"></select></label>
+          <label class="filter"><span>站点</span><select id="overviewSite"></select></label>
+          <label class="filter"><span>类目</span><select id="overviewCategory"></select></label>
+          <label class="filter"><span>月份</span><select id="overviewMonth"></select></label>
+        </section>
+        <section class="kpis overview-kpis" aria-label="月度指标">
+          <article class="metric-card"><span>月销额</span><strong id="revenueValue">—</strong><small id="revenueDelta">等待数据</small></article>
+          <article class="metric-card"><span>月销量</span><strong id="unitsValue">—</strong><small id="unitsDelta">等待数据</small></article>
+          <article class="metric-card"><span id="activeLabel">去重商品数</span><strong id="activeValue">—</strong><small>当前数据批次</small></article>
+          <article class="metric-card"><span>本月新上架产品</span><strong id="newValue">—</strong><small>按上架日期判断</small></article>
+        </section>
+        <section class="overview-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><p class="eyebrow">MONTHLY MARKET</p><h2>销额与销量趋势</h2></div><span class="chart-note">按站点和类目筛选</span></div>
+            <div class="chart-legend"><span><i class="legend-bar"></i>月销额</span><span><i class="legend-bar units-legend"></i>月销量</span><span><i class="legend-line"></i>销额同比差额</span></div>
+            <div class="chart-scroll"><svg id="trendChart" viewBox="0 0 900 310" role="img" aria-label="月度销额与销量图表"></svg></div>
+            <div class="table-wrap trend-table-wrap"><table><thead><tr><th>月份</th><th>月销额</th><th>月销量</th><th>销额同比差额</th></tr></thead><tbody id="trendRows"></tbody></table></div>
+            <p class="helper"><span class="info-icon">i</span> 销额同比差额 = 当月销额 − 上年同月销额，以站点币种金额展示；缺少上年数据时显示“—”。</p>
+          </article>
+          <article class="panel brand-panel"><div class="panel-heading"><div><p class="eyebrow">TOP PERFORMERS</p><h2>Top 10 品牌明细</h2></div><span class="chart-note">按去重销额排序</span></div><div class="table-wrap"><table><thead><tr><th>排名</th><th>品牌名</th><th>销额</th><th>销量</th><th>销额同比差额</th><th>排名变化</th></tr></thead><tbody id="brandRows"></tbody></table></div></article>
+        </section>
+        <section class="panel new-products-panel"><div class="panel-heading"><div><p class="eyebrow">NEW LISTINGS</p><h2>新上架产品</h2><p class="section-subtitle">按商品上架日期筛选当前月份的新上架产品。</p></div><span class="count-pill" id="newProductsCount">按月份</span></div><div class="table-wrap"><table><thead><tr><th>产品</th><th>上架日期</th><th>当前排名</th><th>月销量</th><th>月销额</th></tr></thead><tbody id="newProductRows"></tbody></table></div></section>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer class="site-footer">只读展示页 · 数据快照生成于 <span id="generatedAt">—</span> · 完整数据管理在内部门户</footer>
+  <script src="./app.js"></script>
+</body>
+</html>
