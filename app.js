@@ -46,7 +46,6 @@ async function loadCatalog(){
   const payload=await response.json();
   state.datasets=payload.datasets||[];
   state.market=payload.market||{};
-  $('#generatedAt').textContent=payload.generated_at||'—';
   syncDownloadControls();syncFilterControls('overview');renderOverview();
 }
 function chosenMonths(){return [...$('#downloadMonthOptions').querySelectorAll('input:checked')].map(x=>x.value).sort();}
@@ -102,10 +101,10 @@ function renderTrend(datasets,current){
 function renderOverview(){
   loadMarket().then(data=>{
     if(!data){
-      $('#overviewScope').textContent='当前站点/类目暂无数据。';
+      $('#overviewScope').textContent='';
       $('#revenueValue').textContent='—';$('#unitsValue').textContent='—';$('#activeValue').textContent='—';$('#newValue').textContent='—';
-      $('#revenueDelta').textContent='等待数据';$('#unitsDelta').textContent='等待数据';
-      $('#brandRows').innerHTML='<tr><td colspan="6">暂无数据</td></tr>';$('#newProductRows').innerHTML='<tr><td colspan="5">暂无新上架产品数据</td></tr>';renderTrend([],{});return;
+      $('#revenueDelta').textContent='';$('#unitsDelta').textContent='';
+      $('#brandRows').innerHTML='';$('#newProductRows').innerHTML='';renderTrend([],{});return;
     }
     const priorYear=comparable(data,monthOffset(data.month,-12)),delta=priorYear?Number(data.metrics.revenue)-Number(priorYear.metrics.revenue):null,priorMonth=comparable(data,monthOffset(data.month,-1));
     $('#overviewScope').textContent=`${siteNames[data.site]||data.site} · ${channelLabel(data.channel)} · ${data.category} · ${labelMonth(data.month)} · ${data.dedupe_key==='parent_id'?'按父 ASIN 去重':'按商品 ID 去重'} · ${data.completeness==='partial'?'样本数据':'已导入数据'} · ${data.source}`;
@@ -130,10 +129,9 @@ function renderOverview(){
 
 function toast(message){const t=$('#toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200);}
 function setPage(page){state.page=page;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.page').forEach(s=>s.classList.toggle('active',s.id===`${page}Page`));$('#pageTitle').textContent=page==='downloads'?'数据下载':'大盘概况';}
-/* ---- 静态登录：sha256(用户名 + ':' + 密码) 比对，会话存 sessionStorage ---- */
-const LOGIN_USER = 'bear001';
-// sha256("bear001:bear001")，源码中不出现明文密码
-const LOGIN_PASS_HASH = 'a5f9102fe9a3af3ac93a8bf0a89da7e1a8436098f229b100d2351a959a333efa';
+/* ---- 静态登录：sha256(密码) 比对，会话存 sessionStorage ---- */
+// sha256("bear001")，源码中不出现明文密码
+const LOGIN_PASS_HASH = 'dc6e6931766a12901a45e15c9cdc3063fde3b470b05ba0622c19207758dbd228';
 
 async function sha256hex(text){
   const data = new TextEncoder().encode(text);
@@ -156,16 +154,15 @@ function initLogin(){
   showLogin();
   $('#loginForm').addEventListener('submit', async e=>{
     e.preventDefault();
-    const user=$('#loginUser').value.trim();
     const pass=$('#loginPass').value;
-    const hash=await sha256hex(`${user}:${pass}`);
-    if(user===LOGIN_USER && hash===LOGIN_PASS_HASH){
+    const hash=await sha256hex(pass);
+    if(hash===LOGIN_PASS_HASH){
       sessionStorage.setItem('besttAuth','1');
       $('#loginError').textContent='';
       showApp();
       loadCatalog().catch(err=>toast(err.message||'无法读取静态数据快照'));
     }else{
-      $('#loginError').textContent='用户名或密码错误，请重试。';
+      $('#loginError').textContent='密码错误，请重试。';
       $('#loginPass').value='';
     }
   });
